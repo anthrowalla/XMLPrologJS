@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XMLProlog 2004 - JavaScript Prolog Interpreter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>XMLProlog 2004</h1>
+            <p class="subtitle">Prolog Interpreter with XML Processing</p>
+        </header>
+
+        <!-- Query Section -->
+        <section class="query-section">
+            <div class="row">
+                <label for="query-input">Query:</label>
+                <textarea id="query-input" rows="2" placeholder="Enter your query here...">child(Who, Whom).</textarea>
+                <button id="btn-run" class="btn btn-primary">Run Query</button>
+                <button id="btn-consult" class="btn btn-primary">Consult</button>
+            </div>
+        </section>
+
+        <!-- File Section -->
+        <section class="file-section">
+            <div class="row">
+                <label for="file-input">File:</label>
+                <input type="text" id="file-input" placeholder="Select a file..." readonly>
+                <button id="btn-load" class="btn btn-secondary">Load</button>
+                <button id="btn-save" class="btn btn-secondary">Save</button>
+                <input type="file" id="file-load-input" accept=".pl,.prolog,.p,.txt" style="display: none;">
+            </div>
+        </section>
+
+        <!-- Program Section -->
+        <section class="program-section">
+            <h2>Program:</h2>
+            <textarea id="program-text" rows="15" placeholder="% Load or type a Prolog program here...">% Sample Prolog Program
+
+% Family relationships
+parent(tom, bob).
+parent(tom, liz).
+parent(bob, pat).
+parent(bob, jim).
+parent(pat, tim).
+
+% Rules
+child(X, Y) :- parent(Y, X).
+grandparent(X, Y) :- parent(X, Z), parent(Z, Y).</textarea>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section">
+            <div class="results-header">
+                <h2>Results:</h2>
+                <div class="options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="opt-all-solutions" checked>
+                        All Solutions
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="opt-occur-check">
+                        Occur Check
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="opt-trace">
+                        Trace
+                    </label>
+                    <button id="btn-more" class="btn btn-secondary">More?</button>
+                    <button id="btn-clear" class="btn btn-secondary">Clear</button>
+                </div>
+            </div>
+            <textarea id="results-text" rows="15" readonly placeholder="Query results will appear here..."></textarea>
+        </section>
+
+        <!-- Status Bar -->
+        <footer class="status-bar">
+            <span id="status-text">Ready</span>
+            <span id="memory-info"></span>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="io.js"></script>
+    <script src="term.js"></script>
+    <script src="termList.js"></script>
+    <script src="parseString.js"></script>
+    <script src="xmlHandler.js"></script>
+    <script src="engine.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
